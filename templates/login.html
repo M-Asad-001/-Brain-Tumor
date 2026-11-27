@@ -5,6 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign In — NeuraScan AI</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link href="/static/css/global.css" rel="stylesheet">
+  <script src="/static/js/global.js"></script>
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
     rel="stylesheet">
@@ -146,6 +149,8 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      align-items: center;
+      text-align: center;
     }
 
     .rp-tag {
@@ -154,15 +159,15 @@
       color: var(--cyan);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 1.2rem;
+      margin-bottom: 0.85rem;
     }
 
     .rp-title {
       font-family: 'Syne', sans-serif;
-      font-size: 2.4rem;
+      font-size: 2.2rem;
       font-weight: 800;
       line-height: 1.1;
-      margin-bottom: 1.2rem;
+      margin-bottom: 0.85rem;
     }
 
     .rp-title em {
@@ -285,6 +290,248 @@
         transform: rotate(360deg);
       }
     }
+
+    @keyframes orbFloat1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, 28px) scale(1.08); }
+    }
+
+    @keyframes orbFloat2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-35px, -25px) scale(1.08); }
+    }
+
+    @keyframes gridShift {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 70px 70px, 70px 70px; }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes panelSlideIn {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.35; }
+      50% { transform: translate(-50%, -50%) scale(1.06); opacity: 0.75; }
+    }
+
+    @keyframes logoPulse {
+      0%, 100% { box-shadow: 0 0 6px var(--cyan); transform: scale(1); }
+      50% { box-shadow: 0 0 16px var(--cyan); transform: scale(1.15); }
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .grid-bg {
+      animation: gridShift 30s linear infinite;
+    }
+
+    .orb1 {
+      animation: orbFloat1 13s ease-in-out infinite;
+    }
+
+    .orb2 {
+      animation: orbFloat2 15s ease-in-out infinite;
+    }
+
+    .right-panel {
+      animation: panelSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .logo-mark::after {
+      animation: logoPulse 2.4s ease-in-out infinite;
+    }
+
+    .form-card {
+      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .form-title {
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    .form-sub {
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    }
+
+    .form-group:nth-of-type(1) {
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+    }
+
+    .form-group:nth-of-type(2) {
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+    }
+
+    .btn-submit {
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+    }
+
+    .btn-submit::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transition: left 0.55s ease;
+    }
+
+    .btn-submit:hover::after {
+      left: 140%;
+    }
+
+    .signup-link {
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+    }
+
+    .rp-tag {
+      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    }
+
+    .rp-title {
+      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    }
+
+    .rp-desc {
+      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+    }
+
+    .form-input {
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+
+    .form-input:focus {
+      transform: translateY(-1px);
+    }
+
+    .error-msg.show {
+      animation: shakeError 0.4s ease;
+    }
+
+    /* Large Centered Animated Brain SVG */
+    .brain-showcase {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 1.5rem;
+      animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+    }
+
+    .brain-hero {
+      width: min(100%, 460px);
+      height: auto;
+      display: block;
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 229, 255, 0.08);
+    }
+
+    .brain-hero .orbit {
+      transform-origin: 300px 275px;
+      animation: spin 24s linear infinite;
+    }
+
+    .brain-hero .orbit.reverse {
+      animation: spin 34s linear infinite reverse;
+    }
+
+    .brain-hero .brain {
+      animation: breathe 5s ease-in-out infinite;
+      transform-origin: 300px 275px;
+    }
+
+    .brain-hero .scan {
+      animation: svgScan 4s ease-in-out infinite;
+    }
+
+    .brain-hero .pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: svgPulse 2s ease-out infinite;
+    }
+
+    .brain-hero .float {
+      animation: svgFloat 5s ease-in-out infinite;
+    }
+
+    .brain-hero .float.two {
+      animation-delay: -2.5s;
+    }
+
+    .brain-hero .signal {
+      stroke-dasharray: 8 12;
+      animation: svgSignal 2s linear infinite;
+    }
+
+    .brain-hero .blink {
+      animation: svgBlink 2s ease-in-out infinite;
+    }
+
+    .brain-hero .bar {
+      transform-box: fill-box;
+      transform-origin: bottom;
+      animation: svgBar 1.5s ease-in-out infinite alternate;
+    }
+
+    .brain-hero .bar:nth-child(2n) { animation-delay: -0.8s; }
+    .brain-hero .bar:nth-child(3n) { animation-delay: -0.4s; }
+
+    /* Theme-aware SVG styling (Dark Mode default + Light Mode override) */
+    .brain-hero .svg-bg-rect { fill: url(#loginBrainBgDark); }
+    .brain-hero .svg-hud-card { fill: rgba(10, 24, 46, 0.92); stroke: rgba(0, 229, 255, 0.24); }
+    .brain-hero .svg-hud-card-roi { fill: rgba(10, 24, 46, 0.92); stroke: rgba(255, 69, 96, 0.35); }
+    .brain-hero .svg-hud-chip { fill: rgba(0, 229, 255, 0.12); }
+    .brain-hero .svg-hud-title { fill: #e8f4f8; }
+    .brain-hero .svg-hud-sub { fill: #88a4be; }
+    .brain-hero .svg-hud-label { fill: #7fdfff; }
+    .brain-hero .svg-pill-bg { fill: rgba(0, 229, 255, 0.1); stroke: rgba(0, 229, 255, 0.3); }
+    .brain-hero .svg-pill-text { fill: #00E5FF; }
+
+    body.light-mode .brain-hero .svg-bg-rect { fill: url(#loginBrainBgLight); }
+    body.light-mode .brain-hero .svg-hud-card { fill: #ffffff; stroke: #d1e2fa; }
+    body.light-mode .brain-hero .svg-hud-card-roi { fill: #ffffff; stroke: #f6d8e1; }
+    body.light-mode .brain-hero .svg-hud-chip { fill: #e5f2ff; }
+    body.light-mode .brain-hero .svg-hud-title { fill: #254575; }
+    body.light-mode .brain-hero .svg-hud-sub { fill: #7384a3; }
+    body.light-mode .brain-hero .svg-hud-label { fill: #526eab; }
+    body.light-mode .brain-hero .svg-pill-bg { fill: #e0edff; stroke: #bfd6f7; }
+    body.light-mode .brain-hero .svg-pill-text { fill: #3869b3; }
+
+    @keyframes breathe { 50% { transform: scale(1.025); } }
+    @keyframes svgScan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(280px); } }
+    @keyframes svgPulse { 0% { transform: scale(0.7); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+    @keyframes svgFloat { 50% { transform: translateY(-9px); } }
+    @keyframes svgSignal { to { stroke-dashoffset: -40; } }
+    @keyframes svgBlink { 50% { opacity: 0.35; } }
+    @keyframes svgBar { to { transform: scaleY(0.35); } }
+
+    @media (max-width: 960px) {
+      .page { grid-template-columns: 1fr; }
+      .right-panel { order: 1; border-left: none; border-bottom: 1px solid var(--border); padding: 2rem; }
+      .left-panel { order: 2; padding: 2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 
@@ -300,24 +547,26 @@
         <h1 class="form-title">Welcome back</h1>
         <p class="form-sub">Don't have an account? <a href="/signup">Sign up here</a></p>
 
-        <div class="error-msg" id="errorMsg"></div>
+        <div class="error-msg{% if error %} show{% endif %}" id="errorMsg">{{ error or '' }}</div>
 
-        <div class="form-group">
-          <label class="form-label" for="email">Email Address</label>
-          <input class="form-input" type="email" id="email" placeholder="you@example.com">
-        </div>
+        <form id="loginForm" method="POST" action="/login" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-input" type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
 
-        <div class="form-group">
-          <label class="form-label" for="password">Password</label>
-          <input class="form-input" type="password" id="password" placeholder="Enter your password">
-        </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-input" type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+          </div>
 
-        <button class="btn-submit" onclick="handleLogin()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M15 3h6v6M14 10L21 3M4 7h10M4 12h10M4 17h6" />
-          </svg>
-          Sign In
-        </button>
+          <button class="btn-submit" type="submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 3h6v6M14 10L21 3M4 7h10M4 12h10M4 17h6" />
+            </svg>
+            Sign In
+          </button>
+        </form>
 
         <div class="signup-link">New to NeuraScan? <a href="/signup">Create account →</a></div>
       </div>
@@ -333,12 +582,49 @@
         <h2 class="rp-title">Brain Tumor<br>Analysis with<br><em>Grad-CAM</em></h2>
         <p class="rp-desc" style="font-size:0.9rem; color:var(--muted); line-height:1.6;">95.7% accuracy • MobileNetV2 •
           Real-time heatmaps</p>
+
+        <div class="brain-showcase" aria-hidden="true">
+          <svg class="brain-hero" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650" role="img" aria-label="Animated brain MRI analysis illustration">
+            <defs>
+              <linearGradient id="loginBrainBgDark" x2="1" y2="1"><stop stop-color="#051020"/><stop offset="1" stop-color="#0a1930"/></linearGradient>
+              <linearGradient id="loginBrainBgLight" x2="1" y2="1"><stop stop-color="#e8f3ff"/><stop offset="1" stop-color="#f5efff"/></linearGradient>
+              <radialGradient id="loginHalo"><stop stop-color="#00e5ff" stop-opacity=".22"/><stop offset="1" stop-color="#0a1930" stop-opacity="0"/></radialGradient>
+              <linearGradient id="loginBrainFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c6e9ff"/><stop offset=".5" stop-color="#7799e8"/><stop offset="1" stop-color="#7161bf"/></linearGradient>
+              <linearGradient id="loginFold" x2="0" y2="1"><stop stop-color="#e4f4ff"/><stop offset="1" stop-color="#a4b8ef"/></linearGradient>
+              <radialGradient id="loginLesion"><stop stop-color="#fff0ba"/><stop offset=".4" stop-color="#ff8d8b"/><stop offset="1" stop-color="#ed476d"/></radialGradient>
+              <linearGradient id="loginBeam" x2="0" y2="1"><stop stop-color="#00c5ed" stop-opacity="0"/><stop offset="1" stop-color="#00c5ed" stop-opacity=".42"/></linearGradient>
+              <pattern id="loginGrid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#7596c7" stroke-opacity=".14"/></pattern>
+              <filter id="loginShadow" x="-30%" y="-40%" width="160%" height="190%"><feDropShadow dx="0" dy="9" stdDeviation="10" flood-color="#041530" flood-opacity=".28"/></filter>
+              <filter id="loginGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <path id="loginLeft" d="M298 130 C278 104 238 105 220 126 C187 119 163 141 159 168 C125 177 119 210 132 231 C105 255 112 290 134 305 C120 333 145 362 170 364 C180 395 221 405 241 385 C266 403 292 385 298 360 Z"/>
+              <clipPath id="loginBrainClip"><use href="#loginLeft"/><use href="#loginLeft" transform="translate(600 0) scale(-1 1)"/></clipPath>
+              <g id="loginFolds" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M293 153 Q264 129 246 151 T213 161 Q185 149 179 178 T153 207 M286 192 Q260 170 241 194 T205 203 Q178 195 169 220 T143 244 M290 232 Q269 212 250 229 T215 243 Q194 228 182 253 T150 280 M290 275 Q264 251 247 276 T211 283 Q181 274 176 303 T147 325 M289 316 Q262 298 243 320 T209 328 Q185 320 185 348 T174 358 M286 356 Q266 339 248 359 T213 363 L204 380 M220 126 Q227 140 213 161 M159 168 Q169 181 179 178 M241 194 Q246 208 250 229 M169 220 Q189 229 182 253 M215 243 Q230 258 211 283 M247 276 Q256 290 243 320 M176 303 Q195 309 185 348 M209 328 Q221 344 213 363"/></g>
+            </defs>
+            <rect class="svg-bg-rect" width="600" height="650" rx="30"/><rect width="600" height="650" rx="30" fill="url(#loginGrid)"/><circle cx="300" cy="275" r="265" fill="url(#loginHalo)"/>
+            <g fill="none" stroke="#7199de"><circle cx="300" cy="275" r="218" opacity=".25"/><circle cx="300" cy="275" r="198" stroke-dasharray="2 8" opacity=".6"/><circle class="orbit" cx="300" cy="275" r="210" stroke-width="3" stroke-dasharray="90 60 15 120" opacity=".75"/><circle class="orbit reverse" cx="300" cy="275" r="185" stroke="#8c75e1" stroke-dasharray="35 90" stroke-width="2"/></g>
+            <g font-size="10" font-weight="700" letter-spacing="2" class="svg-hud-label"><text x="30" y="38">NEURO IMAGING / AI</text><text x="570" y="38" text-anchor="end">FIG. 01</text></g>
+            <g class="brain" filter="url(#loginShadow)"><path d="M279 360 Q269 405 294 433 L307 433 Q325 405 319 360" fill="#8799d6" stroke="#6376b7" stroke-width="2"/><use href="#loginLeft" fill="url(#loginBrainFill)" stroke="#617ac2" stroke-width="2.5"/><use href="#loginLeft" transform="translate(600 0) scale(-1 1)" fill="url(#loginBrainFill)" stroke="#617ac2" stroke-width="2.5"/><g stroke="#5d70b6" stroke-width="9" opacity=".7"><use href="#loginFolds"/><use href="#loginFolds" transform="translate(600 0) scale(-1 1)"/></g><g stroke="url(#loginFold)" stroke-width="5"><use href="#loginFolds"/><use href="#loginFolds" transform="translate(600 0) scale(-1 1)"/></g><path d="M300 139V356" stroke="#485f9f" stroke-width="3" stroke-linecap="round"/>
+            <g clip-path="url(#loginBrainClip)"><g class="scan"><rect x="110" y="90" width="380" height="48" fill="url(#loginBeam)"/><path d="M110 138H490" stroke="#04e4ff" stroke-width="3" filter="url(#loginGlow)"/></g></g>
+            <path d="M365 218 Q379 208 391 220 Q408 225 404 241 Q409 254 393 261 Q377 269 365 256 Q350 246 357 233Z" fill="url(#loginLesion)" stroke="#ff7587" stroke-width="2" filter="url(#loginGlow)"/><circle class="pulse" cx="380" cy="239" r="28" fill="none" stroke="#f34d76" stroke-width="2"/><circle cx="380" cy="239" r="32" stroke="#fff" stroke-dasharray="4 5" fill="none" stroke-width="1.5"/></g>
+            <g fill="none" stroke="#6086cc" stroke-width="1.5"><path class="signal" d="M159 193H84V120H43"/><path class="signal" d="M380 239H468V164H550" stroke="#e46b8f"/><path class="signal" d="M233 376V470H110"/><path class="signal" d="M426 328H510V440"/></g>
+            <g class="float" filter="url(#loginShadow)"><rect class="svg-hud-card" x="19" y="65" width="155" height="74" rx="14"/><rect class="svg-hud-chip" x="32" y="79" width="36" height="36" rx="10"/><path d="M39 97H45L49 86L55 107L60 97H63" fill="none" stroke="#00c5ed" stroke-width="2" stroke-linejoin="round"/><text class="svg-hud-title" x="78" y="95" font-size="13" font-weight="700">MRI scan</text><text class="svg-hud-sub" x="78" y="112" font-size="10">Grad-CAM ready</text></g>
+            <g class="float two" filter="url(#loginShadow)"><rect class="svg-hud-card-roi" x="435" y="105" width="149" height="80" rx="14"/><circle cx="452" cy="125" r="5" fill="#ef5277" class="blink"/><text x="465" y="129" font-size="10" font-weight="700" fill="#ff6b8b">REGION OF INTEREST</text><text class="svg-hud-title" x="449" y="151" font-size="15" font-weight="700">Lesion marker</text><text class="svg-hud-sub" x="449" y="166" font-size="10">Heatmap overlay</text></g>
+            <g class="float" filter="url(#loginShadow)"><rect class="svg-hud-card" x="32" y="430" width="175" height="93" rx="15"/><text class="svg-hud-label" x="47" y="452" font-size="11" font-weight="700">NEURAL ACTIVITY</text><g fill="#4ca3ff"><rect class="bar" x="49" y="479" width="9" height="26" rx="3"/><rect class="bar" x="64" y="467" width="9" height="38" rx="3"/><rect class="bar" x="79" y="480" width="9" height="25" rx="3"/><rect class="bar" x="94" y="461" width="9" height="44" rx="3"/><rect class="bar" x="109" y="473" width="9" height="32" rx="3"/><rect class="bar" x="124" y="465" width="9" height="40" rx="3"/><rect class="bar" x="139" y="483" width="9" height="22" rx="3"/><rect class="bar" x="154" y="470" width="9" height="35" rx="3"/><rect class="bar" x="169" y="478" width="9" height="27" rx="3"/></g></g>
+            <g class="float two" filter="url(#loginShadow)"><rect class="svg-hud-card" x="397" y="420" width="170" height="103" rx="15"/><text class="svg-hud-label" x="412" y="442" font-size="11" font-weight="700">AI ANALYSIS</text><g stroke="#7aa7ee" stroke-width="1.4"><path d="M425 461L475 459L535 480M425 461L475 492L535 480M425 493L475 459M425 493L475 492" fill="none"/></g><g fill="#6b8de1"><circle cx="425" cy="461" r="6"/><circle cx="425" cy="493" r="6"/><circle cx="475" cy="459" r="6"/><circle cx="475" cy="492" r="6"/><circle class="blink" cx="535" cy="480" r="8" fill="#00E5FF"/></g></g>
+            <g transform="translate(300 571)" text-anchor="middle"><rect class="svg-pill-bg" x="-110" y="-20" width="220" height="40" rx="20"/><circle class="blink" cx="-90" cy="0" r="4" fill="#00E396"/><text class="svg-pill-text" y="4" x="8" font-size="12" font-weight="700" letter-spacing="1">MOBILENETV2 · 95.7%</text></g><text class="svg-hud-sub" x="300" y="619" text-anchor="middle" font-size="11">Interactive Neural MRI Detection · NeuraScan AI</text>
+          </svg>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    async function handleLogin() {
+    try {
+      sessionStorage.removeItem('neurascan_token');
+    } catch (e) {}
+
+    async function handleLogin(event) {
+      if (event) event.preventDefault();
       const email = document.getElementById('email').value.trim();
       const password = document.getElementById('password').value;
       const errDiv = document.getElementById('errorMsg');
@@ -358,6 +644,7 @@
       try {
         const response = await fetch('/api/login', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: email, password: password })
         });
@@ -365,9 +652,19 @@
         const data = await response.json();
 
         if (data.success) {
-          // Store user info in session storage
-          sessionStorage.setItem('user', JSON.stringify(data.user));
-          window.location.href = '/dashboard';
+          // Store user info and fallback token for iframe deployments (e.g. Hugging Face Spaces)
+          try {
+            if (data.user) {
+              sessionStorage.setItem('user', JSON.stringify(data.user));
+            }
+            if (data.token) {
+              sessionStorage.setItem('neurascan_token', data.token);
+            }
+          } catch (e) {}
+          const target = data.redirect || '/dashboard';
+          window.location.href = data.token
+            ? target + '?auth_token=' + encodeURIComponent(data.token)
+            : target;
         } else {
           errDiv.textContent = data.message;
           errDiv.classList.add('show');

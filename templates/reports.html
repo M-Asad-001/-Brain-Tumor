@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reports — NeuraScan AI</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
     
     <!-- Global Styles -->
     <link href="/static/css/global.css" rel="stylesheet">
@@ -369,6 +370,7 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        if (window.loadThemePreference) loadThemePreference();
         loadUserData();
         loadSavedReports();
         startDigitalClock();

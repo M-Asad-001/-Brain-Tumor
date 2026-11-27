@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analytics — NeuraScan AI</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
     <!-- Global Styles -->
     <link href="/static/css/global.css" rel="stylesheet">
 
@@ -700,6 +701,12 @@
             }
         }
 
+        function getChartGridColor() {
+            return document.body.classList.contains('light-mode')
+                ? 'rgba(0,0,0,0.08)'
+                : 'rgba(255,255,255,0.1)';
+        }
+
         function updateConfidenceChart(confidenceBins) {
             const ctx = document.getElementById('confidenceChart').getContext('2d');
             if (confidenceChart) confidenceChart.destroy();
@@ -724,11 +731,11 @@
                     scales: {
                         y: {
                             beginAtZero: true,
-                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            grid: { color: getChartGridColor() },
                             ticks: { color: getComputedStyle(document.body).getPropertyValue('--text').trim() }
                         },
                         x: {
-                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            grid: { color: getChartGridColor() },
                             ticks: { color: getComputedStyle(document.body).getPropertyValue('--text').trim() }
                         }
                     }
@@ -765,7 +772,7 @@
                     scales: {
                         y: {
                             beginAtZero: true,
-                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            grid: { color: getChartGridColor() },
                             ticks: { color: getComputedStyle(document.body).getPropertyValue('--text').trim() }
                         },
                         x: {
@@ -809,7 +816,7 @@
                         r: {
                             beginAtZero: true,
                             max: 100,
-                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            grid: { color: getChartGridColor() },
                             ticks: { color: getComputedStyle(document.body).getPropertyValue('--text').trim() }
                         }
                     }

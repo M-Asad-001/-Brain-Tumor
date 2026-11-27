@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>NeuraScan AI — Advanced Brain Tumor Detection Platform</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link href="/static/css/global.css" rel="stylesheet">
+    <script src="/static/js/global.js"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
         rel="stylesheet">
@@ -985,6 +988,164 @@
                 right: -20px;
             }
         }
+
+        /* ---- FULL PAGE ANIMATIONS ---- */
+        @keyframes orbDrift1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-40px, 35px) scale(1.08); }
+        }
+
+        @keyframes orbDrift2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(45px, -30px) scale(1.08); }
+        }
+
+        @keyframes navSlideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes heroFadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes heroZoomIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 8px var(--cyan); }
+            50% { box-shadow: 0 0 18px var(--cyan), 0 0 28px rgba(0, 229, 255, 0.35); }
+        }
+
+        @keyframes gridDrift {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 70px 70px, 70px 70px; }
+        }
+
+        .grid-bg {
+            animation: gridDrift 28s linear infinite;
+        }
+
+        .orb1 {
+            animation: orbDrift1 14s ease-in-out infinite;
+        }
+
+        .orb2 {
+            animation: orbDrift2 16s ease-in-out infinite;
+        }
+
+        nav {
+            animation: navSlideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .logo-mark::after {
+            animation: pulseGlow 2.4s ease-in-out infinite;
+        }
+
+        .hero-title {
+            animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+        }
+
+        .hero-desc {
+            animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+        }
+
+        .hero-actions {
+            animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+        }
+
+        .hero-stats {
+            animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+        }
+
+        .hero-right {
+            animation: heroZoomIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+        }
+
+        .confidence-bar {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        .a-dot {
+            animation: pulseGlow 2.2s ease-in-out infinite;
+        }
+
+        .btn-lg,
+        .btn-cyan,
+        .btn-ghost {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-lg-cyan::after,
+        .btn-cyan::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transition: left 0.55s ease;
+        }
+
+        .btn-lg-cyan:hover::after,
+        .btn-cyan:hover::after {
+            left: 140%;
+        }
+
+        .t-card,
+        .tech-card,
+        .a-point {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease, opacity 0.6s ease;
+        }
+
+        .t-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(0, 229, 255, 0.08);
+        }
+
+        .t-card:hover .t-icon,
+        .tech-card:hover .tech-icon-box {
+            transform: scale(1.1) rotate(3deg);
+            transition: transform 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 28px rgba(0, 229, 255, 0.1);
+        }
+
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-item.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal-item {
+                opacity: 1;
+                transform: none;
+            }
+        }
     </style>
 </head>
 
@@ -1290,10 +1451,18 @@
     </footer>
 
     <script>
-        window.addEventListener('scroll', () => {
+        function updateNavBackground() {
             const nav = document.getElementById('nav');
-            if (nav) nav.style.background = window.scrollY > 60 ? 'rgba(2,8,16,0.97)' : 'rgba(2,8,16,0.8)';
-        });
+            if (!nav) return;
+            const isLight = document.body.classList.contains('light-mode');
+            if (isLight) {
+                nav.style.background = window.scrollY > 60 ? 'rgba(255,255,255,0.97)' : 'rgba(255,255,255,0.88)';
+            } else {
+                nav.style.background = window.scrollY > 60 ? 'rgba(2,8,16,0.97)' : 'rgba(2,8,16,0.8)';
+            }
+        }
+        window.addEventListener('scroll', updateNavBackground);
+        document.addEventListener('DOMContentLoaded', updateNavBackground);
         // keep any internal anchor smoothness
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -1304,6 +1473,25 @@
                 }
             });
         });
+
+        // Scroll-triggered reveal animations
+        (function initScrollAnimations() {
+            const targets = document.querySelectorAll('.about-text, .a-point, .types-hdr, .t-card, .tech-hdr, .tech-card, .cta-section > div');
+            if (!('IntersectionObserver' in window)) return;
+            targets.forEach((el, idx) => {
+                el.classList.add('reveal-item');
+                el.style.transitionDelay = ((idx % 4) * 0.08) + 's';
+            });
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            targets.forEach(el => observer.observe(el));
+        })();
     </script>
 </body>
 

@@ -5,7 +5,7 @@ import os
 import re
 from datetime import datetime
 
-DB_PATH = "neurascan.db"
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "neurascan.db")
 
 # ========== DB INIT ==========
 def init_db():
@@ -71,10 +71,11 @@ def is_valid_role(role: str) -> bool:
 def signup_user(first_name: str, last_name: str, email: str,
                 password: str, role: str = "other") -> dict:
     """Register a new user."""
-    first_name = first_name.strip()
-    last_name = last_name.strip()
-    email = email.strip().lower()
-    role = role.strip().lower()
+    first_name = (first_name or "").strip()
+    last_name = (last_name or "").strip()
+    email = (email or "").strip().lower()
+    password = password or ""
+    role = (role or "other").strip().lower()
 
     if not first_name or not last_name:
         return {"success": False, "message": "First and last name are required."}
@@ -115,7 +116,8 @@ def signup_user(first_name: str, last_name: str, email: str,
 # ========== LOGIN ==========
 def login_user(email: str, password: str) -> dict:
     """Verify user credentials."""
-    email = email.strip().lower()
+    email = (email or "").strip().lower()
+    password = password or ""
 
     if not email or not password:
         return {"success": False, "message": "Email and password are required."}

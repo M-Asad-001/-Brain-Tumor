@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard — NeuraScan AI</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
     <!-- Global Styles -->
     <link href="/static/css/global.css" rel="stylesheet">
 
@@ -562,7 +563,6 @@
                         Reports</a></li>
                 <li class="nav-item"><a href="/analytics" class="nav-link-custom"><i class="fas fa-chart-line"></i>
                         Analytics</a></li>
-                </li>
                 <li class="nav-item"><a href="/logout" class="nav-link-custom"><i class="fas fa-sign-out-alt"></i>
                         Logout</a></li>
             </ul>
@@ -899,6 +899,11 @@
         }
 
         function updateCharts(history) {
+            const textColor = getComputedStyle(document.body).getPropertyValue('--text').trim() || '#e8f4f8';
+            const gridColor = document.body.classList.contains('light-mode')
+                ? 'rgba(0,0,0,0.08)'
+                : 'rgba(255,255,255,0.1)';
+
             const glioma = history.filter(h => h.prediction === 'glioma_tumor').length;
             const meningioma = history.filter(h => h.prediction === 'meningioma_tumor').length;
             const pituitary = history.filter(h => h.prediction === 'pituitary_tumor').length;
@@ -920,7 +925,7 @@
                 options: {
                     responsive: true,
                     plugins: {
-                        legend: { position: 'bottom', labels: { color: '#fff' } }
+                        legend: { position: 'bottom', labels: { color: textColor } }
                     }
                 }
             });
@@ -958,11 +963,11 @@
                 options: {
                     responsive: true,
                     plugins: {
-                        legend: { labels: { color: '#fff' } }
+                        legend: { labels: { color: textColor } }
                     },
                     scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#fff' } },
-                        x: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#fff', rotate: 45 } }
+                        y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor } },
+                        x: { grid: { color: gridColor }, ticks: { color: textColor, rotate: 45 } }
                     }
                 }
             });

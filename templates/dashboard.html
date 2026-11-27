@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard — NeuraScan AI</title>
+    <style>html,body{background:#f0f4f8;color:#1a202c}</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
     <!-- Global Styles -->
     <link href="/static/css/global.css" rel="stylesheet">
@@ -12,11 +17,10 @@
     <!-- Global Scripts -->
     <script src="/static/js/global.js"></script>
     <link
-        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
         * {
@@ -26,15 +30,15 @@
         }
 
         :root {
-            --cyan: #00E5FF;
-            --cyan-dim: #00B8CC;
-            --cyan-glow: rgba(0, 229, 255, 0.12);
-            --bg: #020810;
-            --bg2: #060d1a;
-            --bg3: #0d1f35;
-            --text: #e8f4f8;
-            --muted: #607d8b;
-            --border: rgba(0, 229, 255, 0.1);
+            --cyan: #0095B6;
+            --cyan-dim: #007A99;
+            --cyan-glow: rgba(0, 149, 182, 0.12);
+            --bg: #f0f4f8;
+            --bg2: #ffffff;
+            --bg3: #e2e8f0;
+            --text: #1a202c;
+            --muted: #64748b;
+            --border: rgba(0, 0, 0, 0.1);
             --red: #FF4560;
             --green: #00E396;
             --purple: #7C5CBF;
@@ -44,7 +48,7 @@
         body {
             background: var(--bg);
             color: var(--text);
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Inter', sans-serif;
             overflow-x: hidden;
         }
 
@@ -91,7 +95,7 @@
         /* Sidebar */
         .sidebar {
             width: 280px;
-            background: rgba(6, 13, 26, 0.95);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(20px);
             border-right: 1px solid var(--border);
             padding: 2rem 1.5rem;
@@ -140,7 +144,7 @@
         }
 
         .logo-text {
-            font-family: 'Syne', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 800;
             font-size: 1.4rem;
         }
@@ -237,14 +241,14 @@
         }
 
         .page-title {
-            font-family: 'Syne', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 1.8rem;
             font-weight: 700;
         }
 
         /* Digital Clock Box */
         .clock-box {
-            background: rgba(6, 13, 26, 0.8);
+            background: rgba(255, 255, 255, 0.92);
             border: 1px solid var(--border);
             border-radius: 15px;
             padding: 0.8rem 1.5rem;
@@ -253,7 +257,7 @@
         }
 
         .digital-clock {
-            font-family: 'Syne', monospace;
+            font-family: 'Plus Jakarta Sans', monospace;
             font-size: 1.3rem;
             font-weight: 700;
             color: var(--cyan);
@@ -295,7 +299,7 @@
         }
 
         .stat-card {
-            background: rgba(6, 13, 26, 0.8);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(10px);
             border: 1px solid var(--border);
             border-radius: 20px;
@@ -348,7 +352,7 @@
 
         /* Section Cards */
         .section-card {
-            background: rgba(6, 13, 26, 0.8);
+            background: rgba(255, 255, 255, 0.92);
             border: 1px solid var(--border);
             border-radius: 20px;
             padding: 1.5rem;
@@ -447,7 +451,7 @@
         }
 
         .quick-action-btn {
-            background: rgba(6, 13, 26, 0.8);
+            background: rgba(255, 255, 255, 0.92);
             border: 1px solid var(--border);
             border-radius: 15px;
             padding: 1rem;
@@ -478,7 +482,7 @@
         /* Progress Bar */
         .progress-bar {
             height: 8px;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.08);
             border-radius: 4px;
             overflow: hidden;
             margin-top: 0.5rem;
@@ -527,6 +531,99 @@
         .fade-in {
             animation: fadeIn 0.5s ease;
         }
+
+        /* Compact Tumor Distribution Donut Card */
+        .donut-summary-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .donut-box {
+            position: relative;
+            width: 155px;
+            height: 155px;
+            flex-shrink: 0;
+            margin: 0 auto;
+        }
+
+        .donut-center-label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .donut-total-num {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.05;
+        }
+
+        .donut-total-sub {
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .donut-legend-list {
+            flex: 1;
+            min-width: 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .donut-legend-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .donut-legend-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .donut-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .donut-item-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .donut-item-count {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .donut-item-pct {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text);
+        }
     </style>
 </head>
 
@@ -540,7 +637,7 @@
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="logo">
-                <div class="logo-mark"></div>
+                <img src="/static/logo.png" alt="NeuraScan Logo" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;">
                 <div class="logo-text">Neura<em>Scan</em></div>
             </div>
 
@@ -617,7 +714,7 @@
             <!-- Stats Grid - Row 2 -->
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-icon"><i class="fas fa-tumor"></i></div>
+                    <div class="stat-icon"><i class="fas fa-disease"></i></div>
                     <div class="stat-value" id="tumorCount">0</div>
                     <div class="stat-label">Tumors Detected</div>
                     <div class="stat-change" id="tumorPercent">0% of total</div>
@@ -660,7 +757,16 @@
                             <i class="fas fa-chart-pie"></i>
                             Tumor Type Distribution
                         </div>
-                        <canvas id="classChart" width="400" height="250"></canvas>
+                        <div class="donut-summary-wrap">
+                            <div class="donut-box">
+                                <canvas id="classChart" width="155" height="155"></canvas>
+                                <div class="donut-center-label">
+                                    <div class="donut-total-num" id="donutTotalCount">0</div>
+                                    <div class="donut-total-sub">Total Scans</div>
+                                </div>
+                            </div>
+                            <div class="donut-legend-list" id="tumorLegendList"></div>
+                        </div>
                     </div>
                 </div>
 
@@ -780,10 +886,7 @@
             document.getElementById('clockDate').innerText = dateString;
         }
         function loadThemePreference() {
-            const theme = localStorage.getItem('theme') || 'dark';
-            if (theme === 'light') {
-                document.body.classList.add('light-mode');
-            }
+            document.body.classList.add('light-mode');
         }
         function loadUserData() {
             fetch('/api/current-user')
@@ -899,33 +1002,68 @@
         }
 
         function updateCharts(history) {
-            const textColor = getComputedStyle(document.body).getPropertyValue('--text').trim() || '#e8f4f8';
-            const gridColor = document.body.classList.contains('light-mode')
-                ? 'rgba(0,0,0,0.08)'
-                : 'rgba(255,255,255,0.1)';
+            const textColor = '#1a202c';
+            const gridColor = 'rgba(0,0,0,0.08)';
 
             const glioma = history.filter(h => h.prediction === 'glioma_tumor').length;
             const meningioma = history.filter(h => h.prediction === 'meningioma_tumor').length;
             const pituitary = history.filter(h => h.prediction === 'pituitary_tumor').length;
             const noTumor = history.filter(h => h.prediction === 'no_tumor').length;
+            const totalScans = glioma + meningioma + pituitary + noTumor;
+
+            document.getElementById('donutTotalCount').innerText = totalScans;
+
+            const categories = [
+                { label: 'Glioma', count: glioma, color: '#ff9800' },
+                { label: 'Meningioma', count: meningioma, color: '#2196f3' },
+                { label: 'Pituitary', count: pituitary, color: '#9c27b0' },
+                { label: 'No Tumor', count: noTumor, color: '#4caf50' }
+            ];
+
+            const legendEl = document.getElementById('tumorLegendList');
+            if (legendEl) {
+                legendEl.innerHTML = categories.map(cat => {
+                    const pct = totalScans > 0 ? Math.round((cat.count / totalScans) * 100) : 0;
+                    const unit = cat.count === 1 ? 'Scan' : 'Scans';
+                    return `
+                        <div class="donut-legend-item">
+                            <div class="donut-legend-left">
+                                <span class="donut-dot" style="background: ${cat.color};"></span>
+                                <div>
+                                    <div class="donut-item-name">${cat.label}</div>
+                                    <div class="donut-item-count">${cat.count} ${unit}</div>
+                                </div>
+                            </div>
+                            <div class="donut-item-pct">${pct}%</div>
+                        </div>
+                    `;
+                }).join('');
+            }
 
             const ctx = document.getElementById('classChart').getContext('2d');
             if (classChart) classChart.destroy();
 
+            const chartValues = totalScans > 0 ? [glioma, meningioma, pituitary, noTumor] : [1];
+            const chartColors = totalScans > 0 ? ['#ff9800', '#2196f3', '#9c27b0', '#4caf50'] : ['#e2e8f0'];
+
             classChart = new Chart(ctx, {
                 type: 'doughnut',
                 data: {
-                    labels: ['Glioma', 'Meningioma', 'Pituitary', 'No Tumor'],
+                    labels: totalScans > 0 ? ['Glioma', 'Meningioma', 'Pituitary', 'No Tumor'] : ['No Data'],
                     datasets: [{
-                        data: [glioma, meningioma, pituitary, noTumor],
-                        backgroundColor: ['#ff9800', '#2196f3', '#9c27b0', '#4caf50'],
-                        borderWidth: 0
+                        data: chartValues,
+                        backgroundColor: chartColors,
+                        borderColor: '#ffffff',
+                        borderWidth: 2
                     }]
                 },
                 options: {
                     responsive: true,
+                    maintainAspectRatio: true,
+                    cutout: '70%',
                     plugins: {
-                        legend: { position: 'bottom', labels: { color: textColor } }
+                        legend: { display: false },
+                        tooltip: { enabled: totalScans > 0 }
                     }
                 }
             });

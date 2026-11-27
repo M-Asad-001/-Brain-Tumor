@@ -4,13 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reports — NeuraScan AI</title>
+    <style>html,body{background:#f0f4f8;color:#1a202c}</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
     
     <!-- Global Styles -->
     <link href="/static/css/global.css" rel="stylesheet">
     <script src="/static/js/global.js"></script>
     
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     
@@ -18,36 +23,26 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
         :root {
-            --cyan: #00E5FF;
-            --cyan-dim: #00B8CC;
-            --cyan-glow: rgba(0,229,255,0.12);
-            --bg: #020810;
-            --bg2: #060d1a;
-            --bg3: #0d1f35;
-            --text: #e8f4f8;
-            --muted: #607d8b;
-            --border: rgba(0,229,255,0.1);
-            --red: #FF4560;
-            --green: #00E396;
-            --purple: #7C5CBF;
-            --yellow: #FFB800;
-            --card-bg: rgba(6,13,26,0.8);
-        }
-        
-        body.light-mode {
+            --cyan: #0095B6;
+            --cyan-dim: #007A99;
+            --cyan-glow: rgba(0,149,182,0.12);
             --bg: #f0f4f8;
             --bg2: #ffffff;
             --bg3: #e2e8f0;
             --text: #1a202c;
-            --muted: #718096;
+            --muted: #64748b;
             --border: rgba(0,0,0,0.1);
-            --card-bg: rgba(255,255,255,0.9);
+            --red: #FF4560;
+            --green: #00E396;
+            --purple: #7C5CBF;
+            --yellow: #FFB800;
+            --card-bg: rgba(255,255,255,0.92);
         }
         
         body {
             background: var(--bg);
             color: var(--text);
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Inter', sans-serif;
             overflow-x: hidden;
             transition: all 0.3s ease;
         }
@@ -110,7 +105,7 @@
         }
         
         .logo-text {
-            font-family: 'Syne', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 800;
             font-size: 1.4rem;
         }
@@ -176,7 +171,7 @@
         }
         
         .page-title {
-            font-family: 'Syne', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 1.8rem;
             font-weight: 700;
         }
@@ -321,7 +316,7 @@
 <div class="dashboard">
     <aside class="sidebar">
         <div class="logo">
-            <div class="logo-mark"></div>
+            <img src="/static/logo.png" alt="NeuraScan Logo" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;">
             <div class="logo-text">Neura<em>Scan</em></div>
         </div>
         
@@ -352,8 +347,8 @@
         </div>
         
         <div class="reports-card">
-            <h5><i class="fas fa-history"></i> Saved Reports</h5>
-            <p class="text-muted mb-3">Your previously generated clinical reports</p>
+            <h5><i class="fas fa-file-pdf"></i> Downloaded Detection Reports</h5>
+            <p class="text-muted mb-3">PDF reports downloaded from the Detection page appear here (with Probability Distribution, Detailed Metrics, Pure Heatmap &amp; Comparison View)</p>
             <div id="reportsList"></div>
         </div>
     </main>
@@ -408,17 +403,17 @@
     }
     
     function loadSavedReports() {
-        fetch('/api/user-history')
+        fetch('/api/saved-reports')
             .then(res => res.json())
             .then(data => {
-                if (data.success && data.history && data.history.length > 0) {
-                    displayReports(data.history);
+                if (data.success && data.reports && data.reports.length > 0) {
+                    displayReports(data.reports);
                 } else {
                     document.getElementById('reportsList').innerHTML = `
                         <div class="empty-state">
-                            <i class="fas fa-file-alt empty-icon"></i>
+                            <i class="fas fa-file-pdf empty-icon"></i>
                             <h6>No reports yet</h6>
-                            <p class="text-muted">Upload an MRI scan from the Detection page to generate reports</p>
+                            <p class="text-muted">Analyze an MRI scan on the Detection page and click "Download PDF Report" to save it here</p>
                             <a href="/detection" class="btn-download" style="display: inline-block; margin-top: 1rem; text-decoration: none;">
                                 <i class="fas fa-microscope"></i> Go to Detection
                             </a>
@@ -429,9 +424,9 @@
             .catch(err => console.error('Error loading reports:', err));
     }
     
-    function displayReports(history) {
+    function displayReports(reports) {
         const reportsList = document.getElementById('reportsList');
-        reportsList.innerHTML = history.map(item => {
+        reportsList.innerHTML = reports.map(item => {
             const displayName = (item.prediction || '').replace(/_/g, ' ').toUpperCase();
             let badgeClass = 'badge-no-tumor';
             if (item.prediction && item.prediction.includes('glioma')) badgeClass = 'badge-glioma';
@@ -452,44 +447,41 @@
                         </div>
                         <div class="report-meta">
                             <i class="fas fa-calendar-alt"></i> ${dateStr} at ${timeStr}
-                            <i class="fas fa-microscope ms-3"></i> MobileNetV2
+                            <i class="fas fa-file-pdf ms-3"></i> ${item.pdf_filename}
                         </div>
                     </div>
-                    <button class="btn-download" onclick="downloadReport(${item.id})">
-                        <i class="fas fa-download"></i> Download Report
-                    </button>
+                    <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                        <button class="btn-download" onclick="downloadSavedReport(${item.id}, '${item.pdf_filename}')">
+                            <i class="fas fa-download"></i> Download PDF
+                        </button>
+                        <button class="btn-download" style="background: var(--red); color: #fff;" onclick="deleteSavedReport(${item.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
                 </div>
             `;
         }).join('');
     }
     
-    async function downloadReport(analysisId) {
+    async function downloadSavedReport(reportId, filename) {
         const loader = document.getElementById('loaderOverlay');
         loader.style.display = 'flex';
         
         try {
-            const response = await fetch(`/api/analysis/${analysisId}`);
-            const data = await response.json();
-            
-            if (data.success && data.analysis) {
-                const analysis = data.analysis;
-                const reportHtml = generateClinicalReport(analysis);
-                
-                const blob = new Blob([reportHtml], { type: 'text/html' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
-                a.download = `neuroscan_report_${analysisId}_${timestamp}.html`;
-                document.body.appendChild(a);
-                a.click();
-                URL.revokeObjectURL(url);
-                a.remove();
-                
-                showToast('Report downloaded successfully! Open in browser and press Ctrl+P to save as PDF', 'success');
-            } else {
-                showToast('Could not fetch report data', 'error');
+            const response = await fetch(`/api/download-saved-report/${reportId}`);
+            if (!response.ok) {
+                throw new Error('Could not download PDF report');
             }
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename || `neuroscan_report_${reportId}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            URL.revokeObjectURL(url);
+            a.remove();
+            showToast('PDF report downloaded successfully!', 'success');
         } catch (error) {
             console.error('Error:', error);
             showToast('Error downloading report: ' + error.message, 'error');
@@ -497,231 +489,21 @@
             loader.style.display = 'none';
         }
     }
-    
-    function generateClinicalReport(analysis) {
-        const prediction = analysis.prediction || 'unknown';
-        const confidence = (analysis.confidence || 0) * 100;
-        const displayName = prediction.replace(/_/g, ' ').toUpperCase();
-        const isTumor = prediction !== 'no_tumor';
-        const createdAt = analysis.created_at || new Date().toISOString();
-        const date = new Date(createdAt).toLocaleString();
-        const currentDate = new Date().toLocaleString();
-        
-        // Parse probabilities
-        let probabilities = {};
-        if (analysis.probabilities) {
-            try {
-                probabilities = typeof analysis.probabilities === 'string' ? 
-                    JSON.parse(analysis.probabilities) : analysis.probabilities;
-            } catch(e) {
-                probabilities = {};
+
+    async function deleteSavedReport(reportId) {
+        if (!confirm('Are you sure you want to delete this report?')) return;
+        try {
+            const response = await fetch(`/api/delete-saved-report/${reportId}`, { method: 'DELETE' });
+            const data = await response.json();
+            if (data.success) {
+                showToast('Report deleted', 'success');
+                loadSavedReports();
+            } else {
+                showToast(data.message || 'Could not delete report', 'error');
             }
+        } catch (error) {
+            showToast('Error deleting report: ' + error.message, 'error');
         }
-        
-        // Generate probabilities table
-        let probabilitiesHtml = '';
-        if (Object.keys(probabilities).length > 0) {
-            probabilitiesHtml = Object.entries(probabilities).map(([key, value]) => {
-                const probPercent = (value * 100).toFixed(1);
-                return `
-                    <tr>
-                        <td style="padding: 10px; border-bottom: 1px solid #ddd;">${key.replace(/_/g, ' ').toUpperCase()}</td>
-                        <td style="padding: 10px; border-bottom: 1px solid #ddd;">${probPercent}%</td>
-                        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
-                            <div style="width: 100%; background: #e0e0e0; border-radius: 5px; overflow: hidden;">
-                                <div style="width: ${probPercent}%; height: 25px; background: linear-gradient(90deg, #00E5FF, #7C5CBF);"></div>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        } else {
-            probabilitiesHtml = '<tr><td colspan="3" style="padding: 10px; text-align: center;">No probability data available</td></tr>';
-        }
-        
-        return `<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NeuroScan AI - Clinical Report</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            padding: 40px;
-            max-width: 900px;
-            margin: 0 auto;
-            line-height: 1.6;
-            background: #f5f5f5;
-        }
-        .report-container {
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-            overflow: hidden;
-        }
-        .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
-        .header h1 {
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
-        .content {
-            padding: 30px;
-        }
-        .diagnosis {
-            padding: 25px;
-            border-radius: 10px;
-            margin: 20px 0;
-            text-align: center;
-        }
-        .diagnosis.tumor {
-            background: #fff3e0;
-            border-left: 5px solid #ff9800;
-        }
-        .diagnosis.no-tumor {
-            background: #e8f5e9;
-            border-left: 5px solid #4caf50;
-        }
-        .diagnosis h2 {
-            margin-bottom: 15px;
-        }
-        .confidence {
-            font-size: 32px;
-            font-weight: bold;
-            color: #667eea;
-            margin: 15px 0;
-        }
-        .info-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            background: #f9f9f9;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .info-table td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
-        }
-        .info-table tr:last-child td {
-            border-bottom: none;
-        }
-        .info-table td:first-child {
-            font-weight: bold;
-            width: 40%;
-            background: #667eea20;
-        }
-        .prob-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-        .prob-table th {
-            background: #764ba2;
-            color: white;
-            padding: 12px;
-            text-align: left;
-        }
-        .recommendation {
-            background: #e3f2fd;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
-        }
-        .footer {
-            background: #2c3e50;
-            color: white;
-            padding: 20px;
-            text-align: center;
-            font-size: 12px;
-        }
-        @media print {
-            body {
-                padding: 0;
-                background: white;
-            }
-            .btn-print {
-                display: none;
-            }
-        }
-        .btn-print {
-            background: #667eea;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            margin: 20px;
-            font-size: 16px;
-        }
-        .btn-print:hover {
-            background: #764ba2;
-        }
-    </style>
-</head>
-<body>
-    <div class="report-container">
-        <div class="header">
-            <h1>🧠 NeuroScan AI</h1>
-            <p>Clinical Report - Brain Tumor Detection</p>
-        </div>
-        
-        <div class="content">
-            <div style="text-align: center; margin-bottom: 20px;">
-                <p><strong>Report ID:</strong> NEURO-${analysis.id}</p>
-                <p><strong>Generated:</strong> ${currentDate}</p>
-                <p><strong>Analysis Date:</strong> ${date}</p>
-            </div>
-            
-            <div class="diagnosis ${isTumor ? 'tumor' : 'no-tumor'}">
-                <h2>${isTumor ? '⚠️ TUMOR DETECTED' : '✅ NO TUMOR DETECTED'}</h2>
-                <div class="confidence">${displayName}</div>
-                <div>Confidence: ${confidence.toFixed(1)}%</div>
-                <p style="margin-top: 15px;">${isTumor ? 'Please consult a medical professional for proper diagnosis and treatment.' : 'The brain scan appears normal based on AI analysis.'}</p>
-            </div>
-            
-            <h3>Analysis Details</h3>
-            <table class="info-table">
-                <tr><td>Model Architecture</td><td>MobileNetV2 with Grad-CAM</td></tr>
-                <tr><td>Validation Accuracy</td><td>95.7%</td></tr>
-                <tr><td>Analysis Time</td><td>&lt; 3 seconds</td></tr>
-                <tr><td>Framework</td><td>PyTorch</td></tr>
-            </table>
-            
-            <h3>Class-wise Probabilities</h3>
-            <table class="prob-table">
-                <thead>
-                    <tr><th>Class</th><th>Probability</th><th>Distribution</th></tr>
-                </thead>
-                <tbody>${probabilitiesHtml}</tbody>
-            </table>
-            
-            <div class="recommendation">
-                <strong>📋 Clinical Recommendation:</strong><br>
-                ${isTumor ? 
-                    'Based on the AI analysis, a brain tumor has been detected. Immediate consultation with a neurologist is recommended for further evaluation, including additional imaging studies and biopsy if necessary.' : 
-                    'No abnormalities were detected in this MRI scan. Regular monitoring and routine checkups are still recommended as per standard medical guidelines.'}
-            </div>
-        </div>
-        
-        <div class="footer">
-            <p><strong>Powered by PyTorch, MobileNetV2 & Grad-CAM</strong></p>
-            <p>For research and educational purposes only | Not a substitute for professional medical advice</p>
-            <p>© 6 NeuroScan AI. All rights reserved.</p>
-        </div>
-    </div>
-    
-    <div style="text-align: center; margin-top: 20px;">
-        <button class="btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
-    </div>
-</body>
-</html>`;
     }
     
     function showToast(message, type) {

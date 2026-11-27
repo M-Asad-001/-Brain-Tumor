@@ -5,11 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign In — NeuraScan AI</title>
+  <style>html,body{background:#f0f4f8;color:#1a202c}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <link href="/static/css/global.css" rel="stylesheet">
   <script src="/static/js/global.js"></script>
   <link
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
   <style>
     *,
@@ -21,12 +24,12 @@
     }
 
     :root {
-      --cyan: #00E5FF;
-      --bg: #020810;
-      --bg2: #060d1a;
-      --text: #e8f4f8;
-      --muted: #607d8b;
-      --border: rgba(0, 229, 255, 0.1);
+      --cyan: #0095B6;
+      --bg: #f0f4f8;
+      --bg2: #ffffff;
+      --text: #1a202c;
+      --muted: #64748b;
+      --border: rgba(0, 0, 0, 0.1);
       --red: #FF4560;
       --green: #00E396;
     }
@@ -39,7 +42,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
 
@@ -134,7 +137,7 @@
     }
 
     .rp-logo-text {
-      font-family: 'Syne', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
       font-size: 1.3rem;
     }
@@ -163,7 +166,7 @@
     }
 
     .rp-title {
-      font-family: 'Syne', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 2.2rem;
       font-weight: 800;
       line-height: 1.1;
@@ -189,7 +192,7 @@
     }
 
     .form-title {
-      font-family: 'Syne', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.9rem;
       font-weight: 800;
       margin-bottom: 0.4rem;
@@ -490,26 +493,16 @@
     .brain-hero .bar:nth-child(2n) { animation-delay: -0.8s; }
     .brain-hero .bar:nth-child(3n) { animation-delay: -0.4s; }
 
-    /* Theme-aware SVG styling (Dark Mode default + Light Mode override) */
-    .brain-hero .svg-bg-rect { fill: url(#loginBrainBgDark); }
-    .brain-hero .svg-hud-card { fill: rgba(10, 24, 46, 0.92); stroke: rgba(0, 229, 255, 0.24); }
-    .brain-hero .svg-hud-card-roi { fill: rgba(10, 24, 46, 0.92); stroke: rgba(255, 69, 96, 0.35); }
-    .brain-hero .svg-hud-chip { fill: rgba(0, 229, 255, 0.12); }
-    .brain-hero .svg-hud-title { fill: #e8f4f8; }
-    .brain-hero .svg-hud-sub { fill: #88a4be; }
-    .brain-hero .svg-hud-label { fill: #7fdfff; }
-    .brain-hero .svg-pill-bg { fill: rgba(0, 229, 255, 0.1); stroke: rgba(0, 229, 255, 0.3); }
-    .brain-hero .svg-pill-text { fill: #00E5FF; }
-
-    body.light-mode .brain-hero .svg-bg-rect { fill: url(#loginBrainBgLight); }
-    body.light-mode .brain-hero .svg-hud-card { fill: #ffffff; stroke: #d1e2fa; }
-    body.light-mode .brain-hero .svg-hud-card-roi { fill: #ffffff; stroke: #f6d8e1; }
-    body.light-mode .brain-hero .svg-hud-chip { fill: #e5f2ff; }
-    body.light-mode .brain-hero .svg-hud-title { fill: #254575; }
-    body.light-mode .brain-hero .svg-hud-sub { fill: #7384a3; }
-    body.light-mode .brain-hero .svg-hud-label { fill: #526eab; }
-    body.light-mode .brain-hero .svg-pill-bg { fill: #e0edff; stroke: #bfd6f7; }
-    body.light-mode .brain-hero .svg-pill-text { fill: #3869b3; }
+    /* Light Theme SVG Styling */
+    .brain-hero .svg-bg-rect { fill: url(#loginBrainBgLight); }
+    .brain-hero .svg-hud-card { fill: #ffffff; stroke: #d1e2fa; }
+    .brain-hero .svg-hud-card-roi { fill: #ffffff; stroke: #f6d8e1; }
+    .brain-hero .svg-hud-chip { fill: #e5f2ff; }
+    .brain-hero .svg-hud-title { fill: #254575; }
+    .brain-hero .svg-hud-sub { fill: #7384a3; }
+    .brain-hero .svg-hud-label { fill: #526eab; }
+    .brain-hero .svg-pill-bg { fill: #e0edff; stroke: #bfd6f7; }
+    .brain-hero .svg-pill-text { fill: #3869b3; }
 
     @keyframes breathe { 50% { transform: scale(1.025); } }
     @keyframes svgScan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(280px); } }
@@ -574,7 +567,7 @@
 
     <div class="right-panel">
       <a href="/" class="rp-logo">
-        <div class="logo-mark"></div>
+        <img src="/static/logo.png" alt="NeuraScan Logo" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;">
         <div class="rp-logo-text">Neura<em>Scan</em></div>
       </a>
       <div class="rp-center">

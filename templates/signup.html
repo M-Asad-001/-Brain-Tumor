@@ -4,28 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sign Up — NeuraScan AI</title>
+<style>html,body{background:#f0f4f8;color:#1a202c}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 <link href="/static/css/global.css" rel="stylesheet">
 <script src="/static/js/global.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --cyan: #00E5FF;
-    --cyan-dim: #00B8CC;
-    --cyan-glow: rgba(0,229,255,0.12);
-    --bg: #020810;
-    --bg2: #060d1a;
-    --bg3: #0d1f35;
-    --text: #e8f4f8;
-    --muted: #607d8b;
-    --border: rgba(0,229,255,0.1);
+    --cyan: #0095B6;
+    --cyan-dim: #007A99;
+    --cyan-glow: rgba(0,149,182,0.12);
+    --bg: #f0f4f8;
+    --bg2: #ffffff;
+    --bg3: #e2e8f0;
+    --text: #1a202c;
+    --muted: #64748b;
+    --border: rgba(0,0,0,0.1);
     --red: #FF4560;
     --green: #00E396;
     --purple: #7C5CBF;
   }
   html, body { height: 100%; }
-  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
   .grid-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: linear-gradient(rgba(0,229,255,0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.022) 1px, transparent 1px); background-size: 70px 70px; }
   .orb { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(90px); }
   .orb1 { width: 500px; height: 500px; background: rgba(0,229,255,0.04); top: -150px; left: -100px; }
@@ -50,11 +53,11 @@
   .logo-mark { width: 36px; height: 36px; border: 1.5px solid var(--cyan); border-radius: 9px; position: relative; display: flex; align-items: center; justify-content: center; }
   .logo-mark::before { content: ''; position: absolute; width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid var(--cyan); }
   .logo-mark::after { content: ''; position: absolute; width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; box-shadow: 0 0 8px var(--cyan); }
-  .rp-logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; }
+  .rp-logo-text { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; }
   .rp-logo-text em { color: var(--cyan); font-style: normal; }
   .rp-center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
   .rp-tag { font-size: 0.72rem; font-weight: 700; color: var(--cyan); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.8rem; }
-  .rp-title { font-family: 'Syne', sans-serif; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.8rem; }
+  .rp-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.8rem; }
   .rp-title em { color: var(--cyan); font-style: normal; }
   .rp-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; font-weight: 300; max-width: 400px; margin: 0 auto 1.25rem; }
 
@@ -62,20 +65,20 @@
   .step { display: flex; gap: 1rem; align-items: flex-start; padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
   .step:last-child { border-bottom: none; }
   .step-num-box { width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .step-num { font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 800; color: var(--cyan); }
+  .step-num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.8rem; font-weight: 800; color: var(--cyan); }
   .step-info strong { display: block; font-size: 0.88rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
   .step-info span { font-size: 0.8rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
 
   /* FORM PANEL */
   .left-panel { display: flex; align-items: center; justify-content: center; padding: 3rem; order: 1; }
   .form-card { width: 100%; max-width: 420px; }
-  .form-title { font-family: 'Syne', sans-serif; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 0.4rem; }
+  .form-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 0.4rem; }
   .form-sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 2.2rem; font-weight: 300; }
   .form-sub a { color: var(--cyan); text-decoration: none; font-weight: 500; }
   .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .form-group { margin-bottom: 1.2rem; }
   .form-label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.5rem; }
-  .form-input { width: 100%; padding: 0.78rem 1.1rem; background: var(--bg2); border: 1px solid rgba(255,255,255,0.08); border-radius: 9px; color: var(--text); font-size: 0.92rem; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+  .form-input { width: 100%; padding: 0.78rem 1.1rem; background: var(--bg2); border: 1px solid rgba(255,255,255,0.08); border-radius: 9px; color: var(--text); font-size: 0.92rem; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
   .form-input:focus { border-color: rgba(0,229,255,0.4); box-shadow: 0 0 0 3px rgba(0,229,255,0.06); }
   .input-wrap { position: relative; }
   .input-icon { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--muted); cursor: pointer; }
@@ -167,25 +170,15 @@
   .brain-hero .bar:nth-child(2n) { animation-delay: -0.8s; }
   .brain-hero .bar:nth-child(3n) { animation-delay: -0.4s; }
 
-  .brain-hero .svg-bg-rect { fill: url(#signupBrainBgDark); }
-  .brain-hero .svg-hud-card { fill: rgba(10, 24, 46, 0.92); stroke: rgba(0, 229, 255, 0.24); }
-  .brain-hero .svg-hud-card-roi { fill: rgba(10, 24, 46, 0.92); stroke: rgba(255, 69, 96, 0.35); }
-  .brain-hero .svg-hud-chip { fill: rgba(0, 229, 255, 0.12); }
-  .brain-hero .svg-hud-title { fill: #e8f4f8; }
-  .brain-hero .svg-hud-sub { fill: #88a4be; }
-  .brain-hero .svg-hud-label { fill: #7fdfff; }
-  .brain-hero .svg-pill-bg { fill: rgba(0, 229, 255, 0.1); stroke: rgba(0, 229, 255, 0.3); }
-  .brain-hero .svg-pill-text { fill: #00E5FF; }
-
-  body.light-mode .brain-hero .svg-bg-rect { fill: url(#signupBrainBgLight); }
-  body.light-mode .brain-hero .svg-hud-card { fill: #ffffff; stroke: #d1e2fa; }
-  body.light-mode .brain-hero .svg-hud-card-roi { fill: #ffffff; stroke: #f6d8e1; }
-  body.light-mode .brain-hero .svg-hud-chip { fill: #e5f2ff; }
-  body.light-mode .brain-hero .svg-hud-title { fill: #254575; }
-  body.light-mode .brain-hero .svg-hud-sub { fill: #7384a3; }
-  body.light-mode .brain-hero .svg-hud-label { fill: #526eab; }
-  body.light-mode .brain-hero .svg-pill-bg { fill: #e0edff; stroke: #bfd6f7; }
-  body.light-mode .brain-hero .svg-pill-text { fill: #3869b3; }
+  .brain-hero .svg-bg-rect { fill: url(#signupBrainBgLight); }
+  .brain-hero .svg-hud-card { fill: #ffffff; stroke: #d1e2fa; }
+  .brain-hero .svg-hud-card-roi { fill: #ffffff; stroke: #f6d8e1; }
+  .brain-hero .svg-hud-chip { fill: #e5f2ff; }
+  .brain-hero .svg-hud-title { fill: #254575; }
+  .brain-hero .svg-hud-sub { fill: #7384a3; }
+  .brain-hero .svg-hud-label { fill: #526eab; }
+  .brain-hero .svg-pill-bg { fill: #e0edff; stroke: #bfd6f7; }
+  .brain-hero .svg-pill-text { fill: #3869b3; }
 
   @keyframes breathe { 50% { transform: scale(1.025); } }
   @keyframes svgScan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(280px); } }
@@ -293,7 +286,7 @@
 
   <div class="right-panel">
     <a href="/" class="rp-logo">
-      <div class="logo-mark"></div>
+      <img src="/static/logo.png" alt="NeuraScan Logo" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;">
       <div class="rp-logo-text">Neura<em>Scan</em></div>
     </a>
     <div class="rp-center">
@@ -356,7 +349,7 @@ function togglePass(id, iconWrap) {
 function checkStrength(val) {
   const segs = ['s1','s2','s3','s4'].map(id => document.getElementById(id));
   const txt = document.getElementById('strengthText');
-  segs.forEach(s => s.style.background = 'rgba(255,255,255,0.07)');
+  segs.forEach(s => s.style.background = 'rgba(0,0,0,0.08)');
   if (!val) { txt.textContent = ''; return; }
   let score = 0;
   if (val.length >= 8) score++;

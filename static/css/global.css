@@ -1,8 +1,10 @@
-/* static/css/global.css - Unified Light & Dark Theme Styles */
+/* static/css/global.css - Light Theme Styles Across Entire Project */
 
+:root,
+html,
+body,
 html.light-mode,
-body.light-mode,
-html.light-mode body.light-mode {
+body.light-mode {
     --cyan: #0095B6;
     --cyan-dim: #007A99;
     --cyan-glow: rgba(0, 149, 182, 0.12);
@@ -15,149 +17,109 @@ html.light-mode body.light-mode {
     --card-bg: rgba(255, 255, 255, 0.92);
 }
 
-html.light-mode body,
-body.light-mode {
+html,
+body {
     background: var(--bg);
     color: var(--text);
 }
 
-html.light-mode .grid-bg,
-body.light-mode .grid-bg {
+.grid-bg {
     background-image:
         linear-gradient(rgba(0, 149, 182, 0.05) 1px, transparent 1px),
         linear-gradient(90deg, rgba(0, 149, 182, 0.05) 1px, transparent 1px);
 }
 
-html.light-mode .sidebar,
-body.light-mode .sidebar {
+.sidebar {
     background: rgba(255, 255, 255, 0.95);
     border-right-color: var(--border);
 }
 
-html.light-mode .clock-box,
-body.light-mode .clock-box,
-html.light-mode .stat-card,
-body.light-mode .stat-card,
-html.light-mode .section-card,
-body.light-mode .section-card,
-html.light-mode .quick-action-btn,
-body.light-mode .quick-action-btn,
-html.light-mode .search-bar,
-body.light-mode .search-bar,
-html.light-mode .results-card,
-body.light-mode .results-card,
-html.light-mode .chart-card,
-body.light-mode .chart-card,
-html.light-mode .filter-section,
-body.light-mode .filter-section,
-html.light-mode .reports-card,
-body.light-mode .reports-card,
-html.light-mode .profile-card,
-body.light-mode .profile-card,
-html.light-mode .upload-card,
-body.light-mode .upload-card {
+.clock-box,
+.stat-card,
+.section-card,
+.quick-action-btn,
+.search-bar,
+.results-card,
+.chart-card,
+.filter-section,
+.reports-card,
+.profile-card,
+.upload-card {
     background: rgba(255, 255, 255, 0.92);
     border-color: var(--border);
 }
 
-html.light-mode .quick-action-btn:hover,
-body.light-mode .quick-action-btn:hover {
+.quick-action-btn:hover {
     background: var(--cyan-glow);
 }
 
-html.light-mode .progress-bar,
-body.light-mode .progress-bar,
-html.light-mode .confidence-bar,
-body.light-mode .confidence-bar,
-html.light-mode .confidence-bar-mini,
-body.light-mode .confidence-bar-mini,
-html.light-mode .strength-seg,
-body.light-mode .strength-seg,
-html.light-mode .conf-bar-track,
-body.light-mode .conf-bar-track {
+.progress-bar,
+.confidence-bar,
+.confidence-bar-mini,
+.strength-seg,
+.conf-bar-track {
     background: rgba(0, 0, 0, 0.08);
 }
 
-html.light-mode .form-input,
-body.light-mode .form-input,
-html.light-mode .form-control,
-body.light-mode .form-control,
-html.light-mode .search-input,
-body.light-mode .search-input,
-html.light-mode .filter-select,
-body.light-mode .filter-select {
+.form-input,
+.form-control,
+.search-input,
+.filter-select {
     background: #ffffff;
     border-color: rgba(0, 0, 0, 0.14);
     color: var(--text);
 }
 
-html.light-mode .btn-primary,
-body.light-mode .btn-primary,
-html.light-mode .btn-download,
-body.light-mode .btn-download,
-html.light-mode .btn-submit,
-body.light-mode .btn-submit,
-html.light-mode .page-btn.active,
-body.light-mode .page-btn.active,
-html.light-mode .btn-cyan,
-body.light-mode .btn-cyan,
-html.light-mode .btn-lg-cyan,
-body.light-mode .btn-lg-cyan {
+.btn-primary,
+.btn-download,
+.btn-submit,
+.page-btn.active,
+.btn-cyan,
+.btn-lg-cyan {
     color: #ffffff;
 }
 
-html.light-mode .loader-overlay,
-body.light-mode .loader-overlay {
+.loader-overlay {
     color: #e8f4f8;
 }
 
-/* Landing / Auth pages light-mode overrides */
-html.light-mode nav,
-body.light-mode nav {
+/* Landing / Auth light styles */
+nav {
     background: rgba(255, 255, 255, 0.88);
     border-bottom-color: var(--border);
 }
 
-html.light-mode .btn-ghost,
-body.light-mode .btn-ghost,
-html.light-mode .btn-lg-out,
-body.light-mode .btn-lg-out {
+.btn-ghost,
+.btn-lg-out {
     border-color: rgba(0, 0, 0, 0.14);
     color: var(--text);
 }
 
-html.light-mode .btn-ghost:hover,
-body.light-mode .btn-ghost:hover,
-html.light-mode .btn-lg-out:hover,
-body.light-mode .btn-lg-out:hover {
+.btn-ghost:hover,
+.btn-lg-out:hover {
     border-color: rgba(0, 0, 0, 0.3);
     background: rgba(0, 0, 0, 0.04);
 }
 
-html.light-mode .hero-title .hollow,
-body.light-mode .hero-title .hollow {
+.hero-title .hollow {
     -webkit-text-stroke: 1.5px rgba(0, 149, 182, 0.55);
 }
 
-html.light-mode .brain-svg-wrap,
-body.light-mode .brain-svg-wrap {
+.brain-svg-wrap {
     background: radial-gradient(circle at 40% 35%, rgba(0, 149, 182, 0.1) 0%, rgba(240, 244, 248, 0.95) 70%);
 }
 
-html.light-mode .scan-container .confidence-bar,
-body.light-mode .scan-container .confidence-bar {
+.scan-container .confidence-bar {
     background: rgba(255, 255, 255, 0.95);
     border: 1px solid var(--border);
 }
 
-html.light-mode .right-panel,
-body.light-mode .right-panel {
+.right-panel {
     background: var(--bg2);
     border-left-color: var(--border);
 }
 
-html.light-mode .brain-core,
-body.light-mode .brain-core {
+.brain-core {
     background: radial-gradient(circle at 40% 35%, rgba(0, 149, 182, 0.14) 0%, rgba(240, 244, 248, 0.96) 72%);
     border-color: rgba(0, 149, 182, 0.3);
 }

@@ -40,6 +40,20 @@ def init_db():
         )
     """)
 
+    # Create saved reports table (reports downloaded from Detection page)
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS saved_reports (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            analysis_id INTEGER,
+            prediction TEXT NOT NULL,
+            confidence REAL NOT NULL,
+            pdf_filename TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+        )
+    """)
+
     conn.commit()
     conn.close()
     print("[NeuraScan DB] Database initialized successfully.")
@@ -302,6 +316,80 @@ def delete_analysis(analysis_id, user_id):
         conn.commit()
         conn.close()
         return {'success': True, 'message': 'Analysis deleted'}
+    except Exception as e:
+        return {'success': False, 'message': str(e)}
+
+
+# ========== SAVED REPORTS FUNCTIONS ==========
+def save_report_record(user_id, prediction, confidence, pdf_filename, analysis_id=None):
+    """Save a generated PDF report record for the Reports section."""
+    try:
+        conn = sqlite3.connect(DB_PATH)
+        cursor = conn.cursor()
+        created_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        cursor.execute('''
+            INSERT INTO saved_reports (user_id, analysis_id, prediction, confidence, pdf_filename, created_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ''', (user_id, analysis_id, prediction, confidence, pdf_filename, created_at))
+        conn.commit()
+        report_id = cursor.lastrowid
+        conn.close()
+        return {'success': True, 'report_id': report_id}
+    except Exception as e:
+        print(f"Error saving report record: {e}")
+        return {'success': False, 'message': str(e)}
+
+
+def get_user_reports(user_id, limit=100):
+    """Get PDF reports downloaded from the Detection page for a user."""
+    try:
+        conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+        cursor.execute('''
+            SELECT id, analysis_id, prediction, confidence, pdf_filename, created_at
+            FROM saved_reports
+            WHERE user_id = ?
+            ORDER BY id DESC
+            LIMIT ?
+        ''', (user_id, limit))
+        reports = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        return {'success': True, 'reports': reports}
+    except Exception as e:
+        print(f"Error getting reports: {e}")
+        return {'success': False, 'message': str(e), 'reports': []}
+
+
+def get_report_by_id(report_id, user_id):
+    """Fetch a single saved report owned by the user."""
+    try:
+        conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+        cursor.execute('''
+            SELECT id, analysis_id, prediction, confidence, pdf_filename, created_at
+            FROM saved_reports
+            WHERE id = ? AND user_id = ?
+        ''', (report_id, user_id))
+        row = cursor.fetchone()
+        conn.close()
+        return dict(row) if row else None
+    except Exception as e:
+        print(f"Error getting report by id: {e}")
+        return None
+
+
+def delete_report_record(report_id, user_id):
+    """Delete a saved report record owned by the user."""
+    try:
+        conn = sqlite3.connect(DB_PATH)
+        cursor = conn.cursor()
+        cursor.execute('DELETE FROM saved_reports WHERE id = ? AND user_id = ?', (report_id, user_id))
+        deleted = cursor.rowcount > 0
+        conn.commit()
+        conn.close()
+        return {'success': deleted}
     except Exception as e:
         return {'success': False, 'message': str(e)}
 
